@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>孤独な憂鬱</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #050505;
+        color: #b6b6b6;
+        font-family: Consolas, monospace;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10;
+        background: repeating-linear-gradient(
+          transparent 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 3px
+        );
+      }
+
+      header {
+        background: #090909;
+        border-bottom: 1px solid #351010;
+        padding: 18px 25px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .logo {
+        color: #ff3030;
+        font-size: 19px;
+        letter-spacing: 3px;
+        text-shadow: 0 0 12px #ff0000;
+      }
+
+      .online {
+        color: #00ff77;
+        font-size: 12px;
+      }
+
+      .container {
+        max-width: 1150px;
+        margin: auto;
+        padding: 30px 20px;
+      }
+
+      .hero {
+        border: 1px solid #351010;
+        padding: 35px 20px;
+        background: linear-gradient(120deg, #100707, #080808);
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .hero h1 {
+        font-size: clamp(35px, 7vw, 65px);
+        color: #ff3030;
+        letter-spacing: 10px;
+        text-shadow: 0 0 20px #ff0000;
+        animation: glitch 3s infinite;
+      }
+
+      @keyframes glitch {
+        0%,
+        90%,
+        100% {
+          transform: translate(0);
+        }
+        92% {
+          transform: translate(3px, -2px);
+        }
+        94% {
+          transform: translate(-3px, 2px);
+        }
+      }
+
+      .hero p {
+        color: #777;
+        margin-top: 20px;
+        font-size: 12px;
+        letter-spacing: 4px;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 25px;
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: #aaa;
+        border: 1px solid #292929;
+        padding: 12px 17px;
+        font-size: 12px;
+        transition: 0.3s;
+      }
+
+      .nav a:hover {
+        color: #ff3030;
+        border-color: #ff3030;
+        box-shadow: 0 0 12px #ff000033;
+      }
+
+      .panel {
+        background: #090909;
+        border: 1px solid #242424;
+        padding: 22px;
+        margin-bottom: 20px;
+      }
+
+      .panel h2 {
+        color: #ff4545;
+        font-size: 15px;
+        border-bottom: 1px solid #351010;
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+
+      .panel p {
+        line-height: 2.2;
+        font-size: 13px;
+        color: #999;
+      }
+
+      .green {
+        color: #00ff77;
+      }
+
+      .red {
+        color: #ff3030;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 15px;
+      }
+
+      .file {
+        background: #0c0c0c;
+        border: 1px solid #292929;
+        padding: 18px;
+        transition: 0.3s;
+      }
+
+      .file:hover {
+        border-color: #ff3030;
+        transform: translateY(-3px);
+      }
+
+      .file h3 {
+        color: #ff4545;
+        margin-bottom: 12px;
+      }
+
+      .file p {
+        font-size: 12px;
+      }
+
+      button {
+        background: #100707;
+        border: 1px solid #8e2222;
+        color: #ff4545;
+        padding: 11px 20px;
+        margin-top: 15px;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      button:hover {
+        background: #ff3030;
+        color: black;
+        box-shadow: 0 0 15px #ff000066;
+      }
+
+      .terminal {
+        background: #020202;
+        border: 1px solid #252525;
+        padding: 18px;
+        color: #00ff77;
+        line-height: 2.2;
+        min-height: 140px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+
+      input {
+        background: #050505;
+        border: 1px solid #333;
+        padding: 12px;
+        color: #00ff77;
+        width: 100%;
+        margin-top: 12px;
+        outline: none;
+      }
+
+      footer {
+        border-top: 1px solid #351010;
+        padding: 30px;
+        text-align: center;
+        color: #555;
+        font-size: 11px;
+        letter-spacing: 3px;
+      }
+
+      #result {
+        color: #00ff77;
+        margin-top: 15px;
+        line-height: 2;
+        font-size: 13px;
+      }
+
+      @media (max-width: 600px) {
+        .hero h1 {
+          letter-spacing: 4px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">UNKNOWN_09</div>
+      <div class="online">● NETWORK STATUS: ONLINE</div>
+      <div id="clock">00:00:00</div>
+    </header>
+
+    <div class="container">
+      <section class="hero">
+        <h1>HIDDEN NETWORK</h1>
+        <p>NO IDENTITY // NO ORIGIN // NO ANSWERS</p>
+      </section>
+
+      <nav class="nav">
+        <a href="#home">HOME</a>
+        <a href="#archive">ARCHIVES</a>
+        <a href="#terminal">TERMINAL</a>
+        <a href="#database">DATABASE</a>
+        <a href="#about">ABOUT</a>
+      </nav>
+
+      <section class="panel" id="home">
+        <h2>[ 01 ] NETWORK INFORMATION</h2>
+
+        <p>
+          NETWORK ID: 009-NULL<br />
+          SERVER NAME: UNKNOWN<br />
+          CREATOR: ████████████<br />
+          FIRST APPEARANCE: UNKNOWN<br />
+          SECURITY LEVEL: CLASSIFIED<br />
+          CONNECTION: <span class="green">ESTABLISHED</span><br />
+          DATABASE: <span class="green">AVAILABLE</span>
+        </p>
+
+        <br />
+
+        <p>
+          Welcome to the hidden side of the unknown. This network was never
+          designed to be discovered. Its history has been erased. Its creator
+          has disappeared. Only fragments of the original archive remain.
+        </p>
+      </section>
+
+      <section class="panel" id="terminal">
+        <h2>[ 02 ] ENCRYPTED TERMINAL</h2>
+
+        <div class="terminal" id="output">
+          > Initializing UNKNOWN_09...<br />
+          > Loading encrypted archive...<br />
+          > Waiting for transmission...
+        </div>
+
+        <button onclick="transmit()">RECEIVE SIGNAL</button>
+      </section>
+
+      <section class="panel" id="archive">
+        <h2>[ 03 ] CLASSIFIED ARCHIVES</h2>
+
+        <div class="grid">
+          <div class="file">
+            <h3>ARCHIVE_001</h3>
+            <p>
+              NAME: FIRST CONTACT<br />
+              ACCESS: RESTRICTED<br />
+              STATUS: CORRUPTED
+            </p>
+            <button onclick="openArchive(1)">ACCESS</button>
+          </div>
+
+          <div class="file">
+            <h3>ARCHIVE_002</h3>
+            <p>
+              NAME: LOST SIGNAL<br />
+              ACCESS: UNKNOWN<br />
+              STATUS: ENCRYPTED
+            </p>
+            <button onclick="openArchive(2)">ACCESS</button>
+          </div>
+
+          <div class="file">
+            <h3>ARCHIVE_003</h3>
+            <p>
+              NAME: ENTITY 09<br />
+              ACCESS: CLASSIFIED<br />
+              STATUS: ACTIVE
+            </p>
+            <button onclick="openArchive(3)">ACCESS</button>
+          </div>
+
+          <div class="file">
+            <h3>ARCHIVE_004</h3>
+            <p>
+              NAME: LAST TRANSMISSION<br />
+              ACCESS: UNKNOWN<br />
+              STATUS: LOCKED
+            </p>
+            <button onclick="openArchive(4)">ACCESS</button>
+          </div>
+        </div>
+
+        <div id="result"></div>
+      </section>
+
+      <section class="panel" id="database">
+        <h2>[ 04 ] UNKNOWN DATABASE</h2>
+
+        <p>
+          SUBJECT: UNKNOWN_09<br />
+          TYPE: UNIDENTIFIED DIGITAL ENTITY<br />
+          ORIGIN: NOT FOUND<br />
+          LAST ACTIVITY: UNKNOWN<br />
+          THREAT LEVEL: UNDETERMINED<br />
+          RECORD ID: 009-NULL
+        </p>
+
+        <br />
+
+        <p class="red">WARNING: DATABASE INFORMATION MAY BE INCOMPLETE.</p>
+      </section>
+
+      <section class="panel" id="about">
+        <h2>[ 05 ] FINAL TRANSMISSION</h2>
+
+        <p>"You found the network."</p>
+
+        <p>"But did the network find you?"</p>
+
+        <p>"Every forgotten file has a story."</p>
+
+        <p>"And every story has an ending."</p>
+
+        <br />
+
+        <p class="red">END OF TRANSMISSION.</p>
+      </section>
+    </div>
+
+    <footer>UNKNOWN_09 // FICTIONAL NETWORK // 2026</footer>
+
+    <script>
+      // CLOCK
+
+      function clock() {
+        document.getElementById("clock").textContent =
+          new Date().toLocaleTimeString("en-GB");
+      }
+
+      setInterval(clock, 1000);
+      clock();
+
+      // TRANSMISSIONS
+
+      const signals = [
+        "SIGNAL 009: THE FIRST USER NEVER LEFT.",
+        "UNKNOWN: SOMETHING EXISTS BEHIND THE ARCHIVE.",
+        "ERROR: ORIGINAL CREATOR NOT FOUND.",
+        "MESSAGE: DO NOT FORGET THE NUMBER 09.",
+        "SYSTEM: THE LAST FILE IS STILL MISSING.",
+        "TRANSMISSION: YOU ARE READING THE WRONG FILE.",
+      ];
+
+      let signalIndex = 0;
+
+      function transmit() {
+        const output = document.getElementById("output");
+
+        output.textContent = "> RECEIVING TRANSMISSION...";
+
+        setTimeout(() => {
+          output.textContent = "> " + signals[signalIndex];
+
+          signalIndex = (signalIndex + 1) % signals.length;
+        }, 1200);
+      }
+
+      // ARCHIVES
+
+      const archiveData = {
+        1: "FIRST CONTACT: An unknown signal appeared in the original network.",
+        2: "LOST SIGNAL: A message disappeared before it could be decoded.",
+        3: "ENTITY 09: No identity. No photograph. No confirmed origin.",
+        4: "LAST TRANSMISSION: The creator left one final message: REMEMBER 09.",
+      };
+
+      function openArchive(id) {
+        document.getElementById("result").textContent =
+          "> OPENING ARCHIVE_" + id + " ... " + archiveData[id];
+      }
+    </script>
+    <script>
+      // MATRIX RAIN EFFECT
+
+      const canvas = document.createElement("canvas");
+
+      canvas.style.position = "fixed";
+      canvas.style.top = "0";
+      canvas.style.left = "0";
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
+      canvas.style.pointerEvents = "none";
+      canvas.style.zIndex = "-1";
+
+      document.body.prepend(canvas);
+
+      const ctx = canvas.getContext("2d");
+
+      function resizeMatrix() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      resizeMatrix();
+
+      const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&@";
+      const fontSize = 16;
+      let drops = [];
+
+      function resetMatrix() {
+        drops = Array(Math.ceil(canvas.width / fontSize)).fill(1);
+      }
+
+      resetMatrix();
+
+      function drawMatrix() {
+        ctx.fillStyle = "rgba(0,0,0,0.07)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = fontSize + "px Consolas";
+
+        drops.forEach((y, i) => {
+          const char = chars[Math.floor(Math.random() * chars.length)];
+
+          ctx.fillStyle = Math.random() > 0.96 ? "#ffffff" : "#00ff66";
+
+          ctx.fillText(char, i * fontSize, y * fontSize);
+
+          if (y * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+
+          drops[i]++;
+        });
+      }
+
+      setInterval(drawMatrix, 40);
+
+      window.addEventListener("resize", () => {
+        resizeMatrix();
+        resetMatrix();
+      });
+    </script>
+  </body>
+</html>
